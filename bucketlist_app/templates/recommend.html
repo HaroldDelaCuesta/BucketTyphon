@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}AI Suggestions{% endblock %}
+{% block content %}
+
+<h2>AI-like Travel Recommendations 🌴</h2>
+<p>Hello, {{ username }}! It’s currently <strong>{{ season }}</strong> season.</p>
+
+<div class="search-container" style="margin-bottom: 20px;">
+  <form action="{{ url_for('recommend') }}" method="GET" style="display: flex; gap: 10px;">
+    <input type="text" name="q" placeholder="Search places (e.g., Cebu, Surfing)..." value="{{ query }}">
+    <button type="submit" class="btn">Search</button>
+    {% if query %}
+      <a href="{{ url_for('recommend') }}" class="btn gray">Clear</a>
+    {% endif %}
+  </form>
+</div>
+
+{% if categories and not query %}
+  <p>Based on your interests:</p>
+  <div class="tag-container">
+    {% for c in categories %}
+      <span class="tag">{{ c }}</span>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<div class="recommend-container">
+  {% for rec in recommendations %}
+    <div class="recommend-card">
+      <div style="display:flex; justify-content:space-between;">
+        <h4>{{ rec.place }}</h4>
+        <div>
+          {% for tag in rec.tags %}
+            <small class="tag" style="font-size:10px;">{{ tag }}</small>
+          {% endfor %}
+        </div>
+      </div>
+      <p>{{ rec.desc }}</p>
+      <p><strong>Tip:</strong> {{ rec.tip }}</p>
+    </div>
+  {% else %}
+    <p>No suggestions found matching your search.</p>
+  {% endfor %}
+</div>
+
+{% if total_pages > 1 %}
+<div class="pagination" style="margin-top: 20px; text-align: center;">
+  {% if page > 1 %}
+    <a href="{{ url_for('recommend', page=page-1, q=query) }}" class="btn gray">← Previous</a>
+  {% endif %}
+  
+  <span style="margin: 0 15px; color: #94a3b8;">Page {{ page }} of {{ total_pages }}</span>
+  
+  {% if page < total_pages %}
+    <a href="{{ url_for('recommend', page=page+1, q=query) }}" class="btn gray">Next →</a>
+  {% endif %}
+</div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}BucketTyphon{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <h1 class="logo">🌴 BucketTyphon</h1>
+      <nav>
+        {% if session.get('user_id') %}
+          <a href="{{ url_for('home') }}">Home</a>
+          <a href="{{ url_for('bucket') }}">My Bucket List</a>
+          <a href="{{ url_for('recommend') }}">AI Suggestions</a>
+          <a href="{{ url_for('tips') }}">Travel Tips</a>
+          {% if session.get('is_admin') %}
+            <a href="{{ url_for('admin_dashboard') }}">Admin</a>
+          {% endif %}
+          <a href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+          <a href="{{ url_for('login') }}">Login</a>
+          <a href="{{ url_for('register') }}">Register</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <p>© 2025 BucketTyphon — Explore the Philippines 🌺</p>
+  </footer>
+</body>
+</html>

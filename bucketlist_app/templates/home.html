@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+
+  
+  <div class="home-container">
+    <h2>Welcome, {{ username }} 👋</h2>
+    <p>Discover, plan, and share your Philippine travel adventures!</p>
+    <p>Use the navigation above to explore your bucket list, AI suggestions, or share travel tips.</p>
+
+    <div class="image-row">
+      <img src="{{ url_for('static', filename='images/home1.webp') }}" alt="Home 1">
+      <img src="{{ url_for('static', filename='images/home2.jpg') }}" alt="Home 2">
+      <img src="{{ url_for('static', filename='images/home3.avif') }}" alt="Home 3">
+    </div>
+    </div>
+</div>
+
+{% endblock %}

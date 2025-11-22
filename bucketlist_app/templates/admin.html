@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h2>Admin Dashboard ⚙️</h2>
+<p>Welcome, {{ username }}! Manage users below.</p>
+
+<table class="admin-table">
+  <tr><th>ID</th><th>Username</th><th>Role</th><th>Status</th><th>Actions</th></tr>
+  {% for u in users %}
+  <tr>
+    <td>{{ u.id }}</td>
+    <td>{{ u.username }}</td>
+    <td>{{ "Admin" if u.is_admin else "User" }}</td>
+    <td>{{ "BANNED" if u.is_banned else "Active" }}</td>
+    <td>
+      {% if u.username != "admin" %}
+        <a href="{{ url_for('admin_toggle_ban', user_id=u.id) }}" class="btn red">
+          {{ "Unban" if u.is_banned else "Ban" }}
+        </a>
+        <a href="{{ url_for('admin_toggle_admin', user_id=u.id) }}" class="btn blue">
+          {{ "Demote" if u.is_admin else "Make Admin" }}
+        </a>
+        <a href="{{ url_for('admin_delete_user', user_id=u.id) }}" class="btn gray">Delete</a>
+      {% else %}
+        <span>Main Admin</span>
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

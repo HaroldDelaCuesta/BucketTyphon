@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}My Bucket List{% endblock %}
+{% block content %}
+<h2>My Bucket List 🗺</h2>
+
+<form method="POST" action="{{ url_for('add_bucket') }}">
+  <input type="text" name="title" placeholder="Bucket List Title" required>
+  <input type="text" name="place" placeholder="Destination" required>
+  <input type="text" name="category" placeholder="Category (Adventure, Nature...)" required>
+  <button type="submit">Add</button>
+</form>
+
+<div class="bucket-container">
+  {% for b in bucketlist %}
+    <div class="bucket-card">
+      <h4>{{ b.title }}</h4>
+      <p><strong>Place:</strong> {{ b.place }}</p>
+      <p><strong>Category:</strong> {{ b.category }}</p>
+      <p><strong>Status:</strong> {{ "✅ Done" if b.done else "⏳ Pending" }}</p>
+    </div>
+  {% else %}
+    <p>No items yet. Start building your travel dreams!</p>
+  {% endfor %}
+</div>
+{% endblock %}

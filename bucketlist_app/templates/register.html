@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="auth-page">
+  <div class="auth-panel">
+    <div class="auth-box">
+      <h2>Create an Account</h2>
+      <p>Start your journey across the Philippines 🌺</p>
+
+      {% if error %}
+        <div class="error">{{ error }}</div>
+      {% endif %}
+
+      <form method="POST">
+        <input type="text" name="username" placeholder="Choose a username" required>
+        <input type="password" name="password" placeholder="Choose a password" required>
+        <button type="submit">Register</button>
+      </form>
+
+      <p class="switch">Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+    </div>
+  </div>
+
+  <div class="slider-panel">
+    <div class="slide"><img src="{{ url_for('static', filename='images/palawan.webp') }}" alt="Palawan"></div>
+    <div class="slide"><img src="{{ url_for('static', filename='images/banaue.webp') }}" alt="Banaue"></div>
+    <div class="slide"><img src="{{ url_for('static', filename='images/siargao.webp') }}" alt="Siargao"></div>
+    <div class="slide"><img src="{{ url_for('static', filename='images/vigan.webp') }}" alt="Vigan"></div>
+  </div>
+</div>
+{% endblock %}
